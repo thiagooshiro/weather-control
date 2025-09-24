@@ -82,8 +82,7 @@ Desenvolver uma aplicação que demonstre:
 - **bcryptjs** - Criptografia de senhas
 
 ### **APIs Externas**
-- **OpenWeatherMap** - Dados climáticos
-- **Nominatim** - Geocoding reverso
+- **OpenWeatherMap** - Dados climáticos e geocoding reverso
 
 ### **Desenvolvimento**
 - **Jest 30.1.3** - Framework de testes

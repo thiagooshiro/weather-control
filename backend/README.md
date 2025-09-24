@@ -32,7 +32,7 @@ O **Weather Control Backend** é uma API REST robusta construída com Node.js e 
 
 ### 📍 **Geocoding**
 - **Geocoding reverso** (coordenadas → nome da cidade)
-- **Integração com Nominatim** (OpenStreetMap)
+- **Integração com OpenWeatherMap** Geocoding API
 - **Cache de resultados** para otimizar performance
 - **Tratamento de erros** de localização
 
@@ -83,6 +83,35 @@ O **Weather Control Backend** é uma API REST robusta construída com Node.js e 
 - **cors 2.8.5** - Cross-Origin Resource Sharing
 
 ## 🚀 Como Instalar e Executar
+
+## 🐳 **Execução com Docker (Recomendado)**
+
+### **1. Usando Docker Compose**
+```bash
+# Na raiz do projeto (onde está o docker-compose.yml)
+docker-compose up -d
+
+# Para desenvolvimento
+docker-compose -f docker-compose.dev.yml up -d
+```
+
+### **2. Usando Dockerfile individual**
+```bash
+# Build da imagem
+docker build -t weather-control-backend .
+
+# Executar container
+docker run -p 5001:5001 \
+  -e DB_NAME=weathercontrol \
+  -e DB_USER=postgres \
+  -e DB_PASSWORD=sua_senha \
+  -e DB_HOST=host.docker.internal \
+  -e JWT_SECRET=seu_jwt_secret \
+  -e OPENWEATHER_API_KEY=sua_chave_api \
+  weather-control-backend
+```
+
+## 🔧 **Execução Manual (Sem Docker)**
 
 ### **Pré-requisitos**
 - **Node.js** (versão 18 ou superior)

@@ -75,6 +75,28 @@ O **Weather Control Frontend** é uma aplicação React moderna que permite aos 
 
 ## 🚀 Como Instalar e Executar
 
+## 🐳 **Execução com Docker (Recomendado)**
+
+### **1. Usando Docker Compose**
+```bash
+# Na raiz do projeto (onde está o docker-compose.yml)
+docker-compose up -d
+
+# Para desenvolvimento
+docker-compose -f docker-compose.dev.yml up -d
+```
+
+### **2. Usando Dockerfile individual**
+```bash
+# Build da imagem
+docker build -t weather-control-frontend .
+
+# Executar container
+docker run -p 80:80 weather-control-frontend
+```
+
+## 🔧 **Execução Manual (Sem Docker)**
+
 ### **Pré-requisitos**
 - **Node.js** (versão 16 ou superior)
 - **npm** ou **yarn**

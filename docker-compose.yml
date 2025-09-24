@@ -1,15 +1,15 @@
-# 🌤️ Weather Control - Docker Compose
+#  Weather Control - Docker Compose
 version: '3.8'
 
 services:
-  # 🗄️ PostgreSQL Database
+  #  PostgreSQL Database
   postgres:
     image: postgres:15-alpine
     container_name: weather-control-db
     environment:
-      POSTGRES_DB: weathercontrol
-      POSTGRES_USER: postgres
-      POSTGRES_PASSWORD: minhasenha123
+      POSTGRES_DB: ${DB_NAME:-weathercontrol}
+      POSTGRES_USER: ${DB_USER:-postgres}
+      POSTGRES_PASSWORD: ${DB_PASSWORD}
     ports:
       - "5432:5432"
     volumes:
@@ -23,7 +23,7 @@ services:
       timeout: 5s
       retries: 5
 
-  # 🔧 Backend API
+  #  Backend API
   backend:
     build:
       context: ./backend
@@ -32,13 +32,13 @@ services:
     environment:
       NODE_ENV: production
       PORT: 5001
-      DB_NAME: weathercontrol
-      DB_USER: postgres
-      DB_PASSWORD: minhasenha123
+      DB_NAME: ${DB_NAME:-weathercontrol}
+      DB_USER: ${DB_USER:-postgres}
+      DB_PASSWORD: ${DB_PASSWORD}
       DB_HOST: postgres
-      DB_PORT: 5432
+      DB_PORT: ${DB_PORT:-5432}
       DB_DIALECT: postgres
-      JWT_SECRET: meu_jwt_secret_super_seguro_aqui_123456
+      JWT_SECRET: ${JWT_SECRET}
       OPENWEATHER_API_KEY: ${OPENWEATHER_API_KEY}
     ports:
       - "5001:5001"
@@ -53,7 +53,7 @@ services:
       - /app/node_modules
     command: sh -c "npm run sync-db && npm start"
 
-  # ⚛️ Frontend React
+  #  Frontend React
   frontend:
     build:
       context: ./frontend

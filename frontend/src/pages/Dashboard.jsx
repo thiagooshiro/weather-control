@@ -12,7 +12,7 @@ const Dashboard = () => {
   const { user } = useAuth();
   const { location, loading: geoLoading, error: geoError, getCurrentLocation } = useGeolocation();
   const [weatherData, setWeatherData] = useState(null);
-  const [forecastData, setForecastData] = useState(null);
+  const [forecastData, setForecastData] = useState([]);
   const [searchHistory, setSearchHistory] = useState([]);
   const [loading, setLoading] = useState(false);
   const [error, setError] = useState(null);
@@ -32,9 +32,11 @@ const Dashboard = () => {
   const loadSearchHistory = async () => {
     try {
       const response = await getSearchHistory();
-      setSearchHistory(response.data);
+      // Garantir que response.data é um array
+      setSearchHistory(Array.isArray(response.data) ? response.data : []);
     } catch (error) {
       console.error('Erro ao carregar histórico:', error);
+      setSearchHistory([]); // Definir como array vazio em caso de erro
     }
   };
 
@@ -61,14 +63,14 @@ const Dashboard = () => {
     setLoading(true);
     setError(null);
     setWeatherData(null);
-    setForecastData(null);
+    setForecastData([]);
     
     try {
       const weatherResponse = await getWeather(city);
       setWeatherData(weatherResponse.data);
 
       const forecastResponse = await getForecast(city);
-      setForecastData(forecastResponse.data);
+      setForecastData(Array.isArray(forecastResponse.data) ? forecastResponse.data : []);
 
       // Salvar no histórico
       await saveSearchToHistory(weatherResponse.data);

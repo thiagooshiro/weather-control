@@ -1,4 +1,4 @@
-# 🌤️ Weather Control Frontend - Dockerfile
+# Weather Control Frontend - Dockerfile
 FROM node:18-alpine as build
 
 # Definir diretório de trabalho

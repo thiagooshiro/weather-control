@@ -15,7 +15,7 @@ const Forecast = ({ data }) => {
         Previsão para os Próximos Dias
       </Typography>
       <Grid container spacing={2} justifyContent="center">
-        {data.map((item) => (
+        {Array.isArray(data) && data.map((item) => (
           <Grid item key={item.dt} xs={6} sm={4} md={2.4}>
             <Paper
               elevation={2}

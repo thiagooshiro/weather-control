@@ -1,8 +1,8 @@
-# 🌤️ Weather Control - .gitignore
+#  Weather Control - .gitignore
 # Mono repo com frontend (React) e backend (Node.js)
 
 # ===========================================
-# 📁 NODE.JS / BACKEND
+#  NODE.JS / BACKEND
 # ===========================================
 
 # Dependências
@@ -103,7 +103,7 @@ tmp/
 temp/
 
 # ===========================================
-# ⚛️ REACT / FRONTEND
+#  REACT / FRONTEND
 # ===========================================
 
 # Build outputs
@@ -182,7 +182,7 @@ tmp/
 temp/
 
 # ===========================================
-# 🗄️ DATABASE
+#  DATABASE
 # ===========================================
 
 # PostgreSQL
@@ -196,7 +196,7 @@ temp/
 *.backup
 
 # ===========================================
-# 🔧 DEVELOPMENT TOOLS
+#  DEVELOPMENT TOOLS
 # ===========================================
 
 # IDE / Editor files
@@ -225,7 +225,7 @@ $RECYCLE.BIN/
 *~
 
 # ===========================================
-# 🧪 TESTING
+#  TESTING
 # ===========================================
 
 # Jest
@@ -237,25 +237,23 @@ test-results/
 junit.xml
 
 # ===========================================
-# 🚀 DEPLOYMENT
+#  DEPLOYMENT
 # ===========================================
 
 # PM2
 .pm2/
 
-# Docker
-.dockerignore
-Dockerfile
-docker-compose.yml
+# Docker (apenas arquivos específicos que não devem ser versionados)
 docker-compose.override.yml
 
 # Kubernetes
 *.yaml
 *.yml
 !package*.json
+!docker-compose*.yml
 
 # ===========================================
-# 📦 PACKAGE MANAGERS
+#  PACKAGE MANAGERS
 # ===========================================
 
 # npm
@@ -274,7 +272,7 @@ yarn.lock
 pnpm-lock.yaml
 
 # ===========================================
-# 🔐 SECURITY
+#  SECURITY
 # ===========================================
 
 # Environment variables
@@ -294,7 +292,7 @@ pnpm-lock.yaml
 *.der
 
 # ===========================================
-# 📱 MOBILE (se houver)
+#  MOBILE (se houver)
 # ===========================================
 
 # React Native
@@ -302,7 +300,7 @@ pnpm-lock.yaml
 .expo-shared/
 
 # ===========================================
-# 🎨 STYLING
+#  STYLING
 # ===========================================
 
 # CSS
@@ -312,21 +310,21 @@ pnpm-lock.yaml
 *.less.map
 
 # ===========================================
-# 📊 ANALYTICS / MONITORING
+#  ANALYTICS / MONITORING
 # ===========================================
 
 # Sentry
 .sentryclirc
 
 # ===========================================
-# 🔄 VERSION CONTROL
+#  VERSION CONTROL
 # ===========================================
 
 # Git
 .git/
 
 # ===========================================
-# 📝 DOCUMENTATION
+#  DOCUMENTATION
 # ===========================================
 
 # Generated docs
@@ -334,7 +332,7 @@ docs/build/
 docs/dist/
 
 # ===========================================
-# 🎯 PROJECT SPECIFIC
+#  PROJECT SPECIFIC
 # ===========================================
 
 # Weather Control specific
@@ -351,7 +349,7 @@ logs/
 migrations/
 
 # ===========================================
-# 🚨 NEVER COMMIT
+#  NEVER COMMIT
 # ===========================================
 
 # Never commit these files

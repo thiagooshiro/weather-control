@@ -58,7 +58,7 @@ const SearchHistory = ({ history, onSearch, onRefresh }) => {
       </Box>
 
       <Grid container spacing={2}>
-        {history.map((searchItem) => (
+        {Array.isArray(history) && history.map((searchItem) => (
           <Grid item xs={12} sm={6} md={4} key={searchItem.id}>
             <Card 
               sx={{ 

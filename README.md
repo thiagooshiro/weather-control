@@ -93,9 +93,10 @@ Desenvolver uma aplicação que demonstre:
 ## 🚀 Como Executar o Projeto
 
 ### **Pré-requisitos**
-- **Node.js** (versão 18 ou superior)
-- **PostgreSQL** (versão 15 ou superior)
-- **npm** ou **yarn**
+- **Node.js** (versão 18 ou superior) - *ou*
+- **Docker** e **Docker Compose** - *recomendado*
+- **PostgreSQL** (versão 15 ou superior) - *se não usar Docker*
+- **npm** ou **yarn** - *se não usar Docker*
 - **Chave da API OpenWeatherMap**
 
 ### **1. Clone o Repositório**
@@ -103,6 +104,35 @@ Desenvolver uma aplicação que demonstre:
 git clone https://github.com/thiagooshiro/weather-control.git
 cd weather-control
 ```
+
+## 🐳 **Execução com Docker (Recomendado)**
+
+### **2. Configuração das Variáveis de Ambiente**
+```bash
+# Copiar arquivo de exemplo
+cp .env.example .env
+
+# Editar com suas configurações
+# Windows: notepad .env
+# Linux/Mac: nano .env
+# Ou use seu editor preferido (VS Code, etc.)
+```
+
+### **3. Executar com Docker Compose**
+```bash
+# Produção
+docker-compose up -d
+
+# Desenvolvimento
+docker-compose -f docker-compose.dev.yml up -d
+```
+
+### **4. Acessar a Aplicação**
+- **Frontend**: http://localhost
+- **Backend**: http://localhost:5001
+- **Banco de Dados**: localhost:5432
+
+## 🔧 **Execução Manual (Sem Docker)**
 
 ### **2. Configuração do Backend**
 ```bash

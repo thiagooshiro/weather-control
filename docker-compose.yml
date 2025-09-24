@@ -1,0 +1,76 @@
+# 🌤️ Weather Control - Docker Compose
+version: '3.8'
+
+services:
+  # 🗄️ PostgreSQL Database
+  postgres:
+    image: postgres:15-alpine
+    container_name: weather-control-db
+    environment:
+      POSTGRES_DB: weathercontrol
+      POSTGRES_USER: postgres
+      POSTGRES_PASSWORD: minhasenha123
+    ports:
+      - "5432:5432"
+    volumes:
+      - postgres_data:/var/lib/postgresql/data
+    networks:
+      - weather-control-network
+    restart: unless-stopped
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U postgres -d weathercontrol"]
+      interval: 10s
+      timeout: 5s
+      retries: 5
+
+  # 🔧 Backend API
+  backend:
+    build:
+      context: ./backend
+      dockerfile: Dockerfile
+    container_name: weather-control-backend
+    environment:
+      NODE_ENV: production
+      PORT: 5001
+      DB_NAME: weathercontrol
+      DB_USER: postgres
+      DB_PASSWORD: minhasenha123
+      DB_HOST: postgres
+      DB_PORT: 5432
+      DB_DIALECT: postgres
+      JWT_SECRET: meu_jwt_secret_super_seguro_aqui_123456
+      OPENWEATHER_API_KEY: ${OPENWEATHER_API_KEY}
+    ports:
+      - "5001:5001"
+    depends_on:
+      postgres:
+        condition: service_healthy
+    networks:
+      - weather-control-network
+    restart: unless-stopped
+    volumes:
+      - ./backend:/app
+      - /app/node_modules
+    command: sh -c "npm run sync-db && npm start"
+
+  # ⚛️ Frontend React
+  frontend:
+    build:
+      context: ./frontend
+      dockerfile: Dockerfile
+    container_name: weather-control-frontend
+    ports:
+      - "80:80"
+    depends_on:
+      - backend
+    networks:
+      - weather-control-network
+    restart: unless-stopped
+
+
+volumes:
+  postgres_data:
+
+networks:
+  weather-control-network:
+    driver: bridge

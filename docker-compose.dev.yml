@@ -1,0 +1,73 @@
+# 🌤️ Weather Control - Docker Compose para Desenvolvimento
+version: '3.8'
+
+services:
+  # 🗄️ PostgreSQL Database
+  postgres:
+    image: postgres:15-alpine
+    container_name: weather-control-db-dev
+    environment:
+      POSTGRES_DB: weathercontrol
+      POSTGRES_USER: postgres
+      POSTGRES_PASSWORD: minhasenha123
+    ports:
+      - "5432:5432"
+    volumes:
+      - postgres_data_dev:/var/lib/postgresql/data
+    networks:
+      - weather-control-network
+    restart: unless-stopped
+
+  # 🔧 Backend API (Desenvolvimento)
+  backend:
+    build:
+      context: ./backend
+      dockerfile: Dockerfile
+    container_name: weather-control-backend-dev
+    environment:
+      NODE_ENV: development
+      PORT: 5001
+      DB_NAME: weathercontrol
+      DB_USER: postgres
+      DB_PASSWORD: minhasenha123
+      DB_HOST: postgres
+      DB_PORT: 5432
+      DB_DIALECT: postgres
+      JWT_SECRET: meu_jwt_secret_super_seguro_aqui_123456
+      OPENWEATHER_API_KEY: sua_chave_da_api_openweathermap
+    ports:
+      - "5001:5001"
+    depends_on:
+      - postgres
+    networks:
+      - weather-control-network
+    restart: unless-stopped
+    volumes:
+      - ./backend:/app
+      - /app/node_modules
+    command: npm run dev
+
+  # ⚛️ Frontend React (Desenvolvimento)
+  frontend:
+    build:
+      context: ./frontend
+      dockerfile: Dockerfile.dev
+    container_name: weather-control-frontend-dev
+    ports:
+      - "5173:5173"
+    depends_on:
+      - backend
+    networks:
+      - weather-control-network
+    restart: unless-stopped
+    volumes:
+      - ./frontend:/app
+      - /app/node_modules
+    command: npm run dev
+
+volumes:
+  postgres_data_dev:
+
+networks:
+  weather-control-network:
+    driver: bridge

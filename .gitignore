@@ -1,0 +1,405 @@
+# 🌤️ Weather Control - .gitignore
+# Mono repo com frontend (React) e backend (Node.js)
+
+# ===========================================
+# 📁 NODE.JS / BACKEND
+# ===========================================
+
+# Dependências
+node_modules/
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+pnpm-debug.log*
+
+# Logs
+logs/
+*.log
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+lerna-debug.log*
+
+# Runtime data
+pids/
+*.pid
+*.seed
+*.pid.lock
+
+# Coverage directory used by tools like istanbul
+coverage/
+*.lcov
+
+# nyc test coverage
+.nyc_output
+
+# Grunt intermediate storage
+.grunt
+
+# Bower dependency directory
+bower_components
+
+# node-waf configuration
+.lock-wscript
+
+# Compiled binary addons
+build/Release
+
+# Dependency directories
+jspm_packages/
+
+# TypeScript cache
+*.tsbuildinfo
+
+# Optional npm cache directory
+.npm
+
+# Optional eslint cache
+.eslintcache
+
+# Microbundle cache
+.rpt2_cache/
+.rts2_cache_cjs/
+.rts2_cache_es/
+.rts2_cache_umd/
+
+# Optional REPL history
+.node_repl_history
+
+# Output of 'npm pack'
+*.tgz
+
+# Yarn Integrity file
+.yarn-integrity
+
+# dotenv environment variables file
+.env
+.env.local
+.env.development.local
+.env.test.local
+.env.production.local
+
+# parcel-bundler cache
+.cache
+.parcel-cache
+
+# Next.js build output
+.next
+
+# Nuxt.js build / generate output
+.nuxt
+dist
+
+# Gatsby files
+.cache/
+public
+
+# Storybook build outputs
+.out
+.storybook-out
+
+# Temporary folders
+tmp/
+temp/
+
+# ===========================================
+# ⚛️ REACT / FRONTEND
+# ===========================================
+
+# Build outputs
+dist/
+build/
+
+# Vite
+.vite/
+
+# Dependencies
+node_modules/
+
+# Environment variables
+.env
+.env.local
+.env.development.local
+.env.test.local
+.env.production.local
+
+# Logs
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+pnpm-debug.log*
+lerna-debug.log*
+
+# Runtime data
+pids/
+*.pid
+*.seed
+*.pid.lock
+
+# Coverage directory used by tools like istanbul
+coverage/
+*.lcov
+
+# nyc test coverage
+.nyc_output
+
+# ESLint cache
+.eslintcache
+
+# Optional npm cache directory
+.npm
+
+# Optional REPL history
+.node_repl_history
+
+# Output of 'npm pack'
+*.tgz
+
+# Yarn Integrity file
+.yarn-integrity
+
+# parcel-bundler cache
+.cache
+.parcel-cache
+
+# Next.js build output
+.next
+
+# Nuxt.js build / generate output
+.nuxt
+dist
+
+# Gatsby files
+.cache/
+public
+
+# Storybook build outputs
+.out
+.storybook-out
+
+# Temporary folders
+tmp/
+temp/
+
+# ===========================================
+# 🗄️ DATABASE
+# ===========================================
+
+# PostgreSQL
+*.sql
+*.db
+*.sqlite
+*.sqlite3
+
+# Database dumps
+*.dump
+*.backup
+
+# ===========================================
+# 🔧 DEVELOPMENT TOOLS
+# ===========================================
+
+# IDE / Editor files
+.vscode/
+.idea/
+*.swp
+*.swo
+*~
+
+# OS generated files
+.DS_Store
+.DS_Store?
+._*
+.Spotlight-V100
+.Trashes
+ehthumbs.db
+Thumbs.db
+
+# Windows
+Thumbs.db
+ehthumbs.db
+Desktop.ini
+$RECYCLE.BIN/
+
+# Linux
+*~
+
+# ===========================================
+# 🧪 TESTING
+# ===========================================
+
+# Jest
+coverage/
+.nyc_output/
+
+# Test results
+test-results/
+junit.xml
+
+# ===========================================
+# 🚀 DEPLOYMENT
+# ===========================================
+
+# PM2
+.pm2/
+
+# Docker
+.dockerignore
+Dockerfile
+docker-compose.yml
+docker-compose.override.yml
+
+# Kubernetes
+*.yaml
+*.yml
+!package*.json
+
+# ===========================================
+# 📦 PACKAGE MANAGERS
+# ===========================================
+
+# npm
+package-lock.json
+npm-shrinkwrap.json
+
+# yarn
+yarn.lock
+.yarn/cache
+.yarn/unplugged
+.yarn/build-state.yml
+.yarn/install-state.gz
+.pnp.*
+
+# pnpm
+pnpm-lock.yaml
+
+# ===========================================
+# 🔐 SECURITY
+# ===========================================
+
+# Environment variables
+.env
+.env.*
+!.env.example
+
+# API keys
+*.key
+*.pem
+*.p12
+*.pfx
+
+# Certificates
+*.crt
+*.cer
+*.der
+
+# ===========================================
+# 📱 MOBILE (se houver)
+# ===========================================
+
+# React Native
+.expo/
+.expo-shared/
+
+# ===========================================
+# 🎨 STYLING
+# ===========================================
+
+# CSS
+*.css.map
+*.scss.map
+*.sass.map
+*.less.map
+
+# ===========================================
+# 📊 ANALYTICS / MONITORING
+# ===========================================
+
+# Sentry
+.sentryclirc
+
+# ===========================================
+# 🔄 VERSION CONTROL
+# ===========================================
+
+# Git
+.git/
+
+# ===========================================
+# 📝 DOCUMENTATION
+# ===========================================
+
+# Generated docs
+docs/build/
+docs/dist/
+
+# ===========================================
+# 🎯 PROJECT SPECIFIC
+# ===========================================
+
+# Weather Control specific
+uploads/
+temp/
+cache/
+logs/
+
+# API keys (backup)
+*.env.backup
+*.env.old
+
+# Database migrations (if not versioned)
+migrations/
+
+# ===========================================
+# 🚨 NEVER COMMIT
+# ===========================================
+
+# Never commit these files
+.env
+.env.local
+.env.development.local
+.env.test.local
+.env.production.local
+*.key
+*.pem
+*.p12
+*.pfx
+*.crt
+*.cer
+*.der
+package-lock.json
+yarn.lock
+pnpm-lock.yaml
+node_modules/
+dist/
+build/
+coverage/
+.nyc_output/
+.cache/
+.parcel-cache/
+.next/
+.nuxt/
+.vite/
+.pm2/
+.DS_Store
+Thumbs.db
+*.log
+*.pid
+*.seed
+*.pid.lock
+*.tgz
+.yarn-integrity
+.eslintcache
+.rpt2_cache/
+.rts2_cache_cjs/
+.rts2_cache_es/
+.rts2_cache_umd/
+.node_repl_history
+tmp/
+temp/
+uploads/
+cache/
+logs/
+migrations/
+*.env.backup
+*.env.old
